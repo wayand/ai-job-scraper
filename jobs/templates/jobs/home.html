@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Job Scout{% endblock %}
+
+{% block extra_styles %}
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.hero {
+    text-align: center;
+    color: white;
+    margin-bottom: 70px;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 56px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+    letter-spacing: -1px;
+}
+
+.hero p {
+    font-size: 22px;
+    opacity: 0.95;
+    max-width: 650px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+}
+
+.hero-cta {
+    display: inline-block;
+    padding: 16px 40px;
+    background: white;
+    color: #667eea;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 20px;
+    padding: 50px 45px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.card-icon {
+    font-size: 56px;
+    margin-bottom: 25px;
+    display: block;
+}
+
+.feature-card h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+    color: #667eea;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.info-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px 45px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.info-box h3 {
+    color: #667eea;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.info-box p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.info-box strong {
+    color: #764ba2;
+    font-weight: 700;
+}
+
+.info-box a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.info-box a:hover {
+    border-bottom-color: #667eea;
+}
+
+.stats-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 40px 35px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.stats-box .big-number {
+    font-size: 64px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.stats-box p {
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-section {
+        grid-template-columns: 1fr;
+    }
+}
+{% endblock %}
+
+{% block content %}
+<main>
+    <div class="hero">
+        <h1>Find Your Perfect Role</h1>
+        <p>AI-powered job search that understands what you're looking for and tracks opportunities automatically.</p>
+        <a href="{% url 'search' %}" class="hero-cta">🚀 Start Searching Now</a>
+    </div>
+    
+    <div class="features">
+        <a href="{% url 'search' %}" class="feature-card">
+            <span class="card-icon">🔍</span>
+            <h2>Smart Search</h2>
+            <p>Describe your ideal role in natural language. Our AI agent gathers fresh listings and filters them based on your preferences.</p>
+        </a>
+        
+        <a href="{% url 'results' %}" class="feature-card">
+            <span class="card-icon">📊</span>
+            <h2>Track & Organize</h2>
+            <p>Review progress, read intelligent summaries, and access all your saved searches in one organized dashboard.</p>
+        </a>
+    </div>
+    
+    <div class="info-section">
+        <div class="info-box">
+            {% if request.user.is_authenticated %}
+                <h3>👋 Welcome back, {{ request.user.get_username }}!</h3>
+                <p>Ready to continue your job search? Check your <a href="{% url 'results' %}">latest results</a> or start a <a href="{% url 'search' %}">new search</a> to discover more opportunities.</p>
+            {% else %}
+                <h3>🎯 Get Started Today</h3>
+                <p>Create an account to save your searches and let our AI assistant track opportunities for you. It's fast, free, and powerful.</p>
+                <p style="margin-top: 20px;">
+                    <a href="{% url 'signup' %}" style="margin-right: 20px;">Create Account →</a>
+                    <a href="{% url 'login' %}">Sign In →</a>
+                </p>
+            {% endif %}
+        </div>
+        
+        <div class="stats-box">
+            <span class="big-number">AI</span>
+            <p>Powered job discovery that works while you focus on what matters</p>
+        </div>
+    </div>
+</main>
+{% endblock %}
